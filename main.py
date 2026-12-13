@@ -28,6 +28,8 @@ def main() -> int:
         return 1
 
     os.makedirs(output_dir, exist_ok=True)
+    # copyfile (not copy) keeps output bytes identical on every run:
+    # no timestamps or metadata are carried into /output/entry.png.
     shutil.copyfile(source, destination)
     print(f"wrote {destination} ({os.path.getsize(destination)} bytes)")
     return 0
